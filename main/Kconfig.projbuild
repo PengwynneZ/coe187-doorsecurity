@@ -1,0 +1,70 @@
+menu "Security Alarm Configuration"
+    config ALARM_ARMED
+        bool "Enable calibrated sensor classification (arm system)"
+        default n
+        help
+            Leave disabled until all four physical states have been calibrated.
+            When disabled the ADC is logged and local alarm outputs remain off.
+    config ALARM_BUZZER_ENABLE
+        bool "Enable GPIO16 buzzer driver (verified hardware only)"
+        default n
+        help
+            Enable only after installing and verifying a properly rated external
+            transistor/MOSFET driver, supply, and buzzer polarity/current.
+    config ALARM_SELF_TEST
+        bool "Briefly test LED and enabled buzzer at boot"
+        default n
+    config ALARM_DIAGNOSTICS
+        bool "Print periodic ADC and free heap diagnostics when armed"
+        default y
+    config ALARM_SHORT_MAX
+        int "Short circuit maximum (mV)"
+        range 0 3300
+        default 399
+    config ALARM_CLOSED_MIN
+        int "Door closed minimum (mV)"
+        range 0 3300
+        default 800
+    config ALARM_CLOSED_MAX
+        int "Door closed maximum (mV)"
+        range 0 3300
+        default 1300
+    config ALARM_OPEN_MIN
+        int "Door open minimum (mV)"
+        range 0 3300
+        default 1700
+    config ALARM_OPEN_MAX
+        int "Door open maximum (mV)"
+        range 0 3300
+        default 2200
+    config ALARM_CUT_MIN
+        int "Disconnected cable minimum (mV)"
+        range 0 3300
+        default 2900
+    config ALARM_NETWORK_ENABLE
+        bool "Enable Wi-Fi notifications"
+        default n
+    config ALARM_WIFI_SSID
+        string "Wi-Fi SSID (2.4 GHz)"
+        default ""
+    config ALARM_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+    choice ALARM_NOTIFY_MODE
+        prompt "Notification service"
+        default ALARM_NOTIFY_WEBHOOK
+        config ALARM_NOTIFY_WEBHOOK
+            bool "HTTP(S) webhook (local receiver or your own server)"
+        config ALARM_NOTIFY_TELEGRAM
+            bool "Telegram Bot API (HTTPS)"
+    endchoice
+    config ALARM_WEBHOOK_URL
+        string "Webhook URL"
+        default "http://192.168.1.100:8080/event"
+    config ALARM_TELEGRAM_TOKEN
+        string "Telegram bot token (private)"
+        default ""
+    config ALARM_TELEGRAM_CHAT_ID
+        string "Telegram chat ID"
+        default ""
+endmenu
